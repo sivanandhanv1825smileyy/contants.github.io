@@ -1,0 +1,197 @@
+from pathlib import Path
+import base64
+
+img_path = Path("/mnt/data/image(1).webp")
+img_data = base64.b64encode(img_path.read_bytes()).decode("ascii")
+data_uri = f"data:image/webp;base64,{img_data}"
+
+html = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Sivanandhan V, Computer Science student.">
+  <title>Sivanandhan V | Personal Portfolio</title>
+  <style>
+    * {{ margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }}
+    body {{ font-family: Arial, sans-serif; background: #080b18; color: #f5f7ff; line-height: 1.6; }}
+    header {{ position: fixed; top: 0; width: 100%; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px 8%; background: rgba(8,11,24,.94); backdrop-filter: blur(12px); border-bottom: 1px solid #202943; }}
+    .logo {{ color: #42d5ff; font-size: 25px; font-weight: 800; }}
+    nav {{ display: flex; flex-wrap: wrap; gap: 18px; }}
+    nav a {{ color: #e7eaff; text-decoration: none; font-size: 14px; transition: color .2s; }}
+    nav a:hover {{ color: #42d5ff; }}
+    section {{ padding: 105px 8% 75px; scroll-margin-top: 65px; }}
+    .home {{ min-height: 100vh; display: flex; align-items: center; justify-content: space-between; gap: 50px; }}
+    .intro {{ max-width: 650px; }}
+    .eyebrow {{ color: #a99aff; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }}
+    h1 {{ font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.1; color: #42d5ff; margin: 12px 0; }}
+    .role {{ font-size: clamp(1.1rem, 2.5vw, 1.6rem); color: #b7a6ff; }}
+    p {{ color: #c3c9dc; margin-top: 15px; }}
+    .actions {{ margin-top: 25px; display: flex; flex-wrap: wrap; gap: 12px; }}
+    .btn {{ display: inline-block; padding: 12px 22px; border-radius: 30px; text-decoration: none; color: white; background: linear-gradient(110deg,#087bff,#8956ed); border: 0; cursor: pointer; font-weight: 700; transition: transform .2s, box-shadow .2s; }}
+    .btn:hover {{ transform: translateY(-3px); box-shadow: 0 0 22px #246dff88; }}
+    .photo-wrap {{ width: min(310px, 70vw); aspect-ratio: 1; flex: 0 0 auto; padding: 7px; border-radius: 50%; background: linear-gradient(135deg,#00d5ff,#8c54ff); box-shadow: 0 0 35px #008cff88; animation: float 4s ease-in-out infinite; }}
+    .profile {{ width: 100%; height: 100%; object-fit: cover; object-position: center 28%; border-radius: 50%; border: 5px solid #10162b; display: block; }}
+    @keyframes float {{ 0%,100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-12px); }} }}
+    .heading {{ text-align: center; color: #42d5ff; font-size: 2.2rem; margin-bottom: 30px; }}
+    .about {{ max-width: 850px; margin: auto; text-align: center; }}
+    .cards {{ display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 18px; }}
+    .card {{ background: #121a30; border: 1px solid #263654; border-radius: 16px; padding: 24px; transition: transform .25s,border-color .25s; }}
+    .card:hover {{ transform: translateY(-6px); border-color: #42d5ff; }}
+    .card h3 {{ color: #66dcff; margin-bottom: 8px; }}
+    .card p {{ margin-top: 6px; }}
+    .education-card {{ max-width: 650px; margin: auto; text-align: center; }}
+    .contact {{ text-align: center; }}
+    form {{ max-width: 560px; margin: 25px auto 0; }}
+    input, textarea {{ width: 100%; margin: 8px 0; padding: 14px; border-radius: 9px; border: 1px solid #2a3a5a; background: #121a30; color: white; font: inherit; }}
+    textarea {{ min-height: 130px; resize: vertical; }}
+    .form-note {{ font-size: .9rem; color: #aeb8d0; }}
+    footer {{ padding: 25px 8%; text-align: center; background: #050711; color: #aeb8d0; }}
+    footer strong {{ color: #42d5ff; }}
+    @media (max-width: 760px) {{
+      header {{ position: absolute; flex-direction: column; gap: 10px; padding: 14px 5%; }}
+      nav {{ justify-content: center; gap: 10px 15px; }}
+      .home {{ flex-direction: column-reverse; justify-content: center; text-align: center; padding-top: 160px; }}
+      .actions {{ justify-content: center; }}
+      section {{ padding-left: 6%; padding-right: 6%; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      *, *::before, *::after {{ scroll-behavior: auto !important; animation: none !important; transition: none !important; }}
+    }}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SV.</div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a>
+      <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home" id="home">
+      <div class="intro">
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>SIVANANDHAN V</h1>
+        <div class="role">Computer Science Student | AI &amp; Data Science Enthusiast</div>
+        <p>I am a passionate Computer Science student interested in technology, programming, Artificial Intelligence, Data Science, and web development. I enjoy learning new technologies and creating innovative digital projects.</p>
+        <div class="actions">
+          <a class="btn" href="#projects">Explore My Work</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <img class="profile" src="{data_uri}" alt="Profile photograph of Sivanandhan V">
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="heading">About Me</h2>
+      <div class="about">
+        <p>Hello! My name is Sivanandhan V. I am pursuing B.Sc. Computer Science (AI &amp; DS) at VET Institute of Arts and Science. I am interested in programming, Artificial Intelligence, Data Science, and Web Development. My goal is to improve my technical knowledge and build creative projects.</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="heading">My Education</h2>
+      <div class="card education-card">
+        <h3>B.Sc. Computer Science (AI &amp; DS)</h3>
+        <p>VET Institute of Arts and Science</p>
+        <p>Thindal, Erode, Tamil Nadu, India</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="heading">Technical Skills</h2>
+      <div class="cards">
+        <article class="card"><h3>Python</h3></article>
+        <article class="card"><h3>C Programming</h3></article>
+        <article class="card"><h3>C++</h3></article>
+        <article class="card"><h3>HTML</h3></article>
+        <article class="card"><h3>CSS</h3></article>
+        <article class="card"><h3>JavaScript</h3></article>
+        <article class="card"><h3>Microsoft Excel</h3></article>
+        <article class="card"><h3>Artificial Intelligence</h3></article>
+        <article class="card"><h3>Data Science</h3></article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="heading">My Projects</h2>
+      <div class="cards">
+        <article class="card"><h3>Personal Portfolio Website</h3><p>A website showcasing my profile, education, skills, and projects.</p></article>
+        <article class="card"><h3>Kaapi Corner</h3><p>A café website presenting menu items and inviting visitors.</p></article>
+        <article class="card"><h3>Velocity Motors</h3><p>A car showroom website displaying vehicles and showroom information.</p></article>
+        <article class="card"><h3>Python Programming Projects</h3><p>A collection of beginner-level Python programs and coding activities.</p></article>
+      </div>
+    </section>
+
+    <section id="interests">
+      <h2 class="heading">My Interests</h2>
+      <div class="cards">
+        <article class="card"><h3>Artificial Intelligence</h3></article>
+        <article class="card"><h3>Data Science</h3></article>
+        <article class="card"><h3>Programming</h3></article>
+        <article class="card"><h3>Web Development</h3></article>
+        <article class="card"><h3>Learning New Technologies</h3></article>
+        <article class="card"><h3>Creative Projects</h3></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="heading">Let's Connect!</h2>
+      <p>You can add your real email and social profile links here.</p>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+      <p class="form-note" id="formNote">Note: This demo form does not send messages yet. Connect an email service to receive submissions.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SIVANANDHAN V</strong>
+    <p>Learning Today, Building Tomorrow.</p>
+    <p>© 2026 Sivanandhan V. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Demo-only contact form. It does not send or store messages.
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("formNote").textContent =
+        "Thanks! This is a demo form; connect an email service to receive your message.";
+      this.reset();
+    });
+
+    // Reveal sections smoothly as they enter the viewport.
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll("main section").forEach((section) => {
+      section.style.opacity = "0";
+      section.style.transform = "translateY(18px)";
+      section.style.transition = "opacity .7s ease, transform .7s ease";
+      observer.observe(section);
+    });
+
+    const style = document.createElement("style");
+    style.textContent = "main section.visible { opacity: 1 !important; transform: translateY(0) !important; }";
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
+'''
+
+out = Path("/mnt/data/sivanandhan_portfolio.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created {out.name} ({out.stat().st_size:,} bytes) with your photo embedded.")
